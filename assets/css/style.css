@@ -1022,5 +1022,5 @@ strong,b{font-weight:600;}
 @media(max-width:400px){:root{--gutter:16px;}}
 @media(max-width:340px){.spec-grid{grid-template-columns:1fr;}}
 
-/* Foto do apresentador (Método Tenda) não aparece no celular */
-@media(max-width:700px){.hero-cutout{display:none;}}
+/* Sem fotos de hero no celular (inclui os selos que ficavam sobre a foto da home) */
+@media(max-width:700px){.hero-cutout,.hero-visual,.hero-photo{display:none;}}
