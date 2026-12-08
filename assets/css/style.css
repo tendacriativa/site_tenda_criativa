@@ -949,3 +949,75 @@ strong,b{font-weight:600;}
 .cta-section .btn-primary:hover,.method-inside-section .btn-primary:hover,.price-showcase .btn-primary:hover{background:var(--orange-light);color:var(--ink);}
 .stats-grid{padding:36px 28px;}
 @media(min-width:701px){.stats-grid{padding:40px 48px;}}
+
+/* =====================================================================
+   MOBILE v2 — menos "cartões soltos", mais editorial
+   Fotos coladas nas bordas, listas planas em vez de caixas, equipe em linhas
+   ===================================================================== */
+:root{--gutter:24px;}
+@media(max-width:700px){
+  :root{--gutter:20px;}
+
+  /* ---- Foto principal do hero: de ponta a ponta, sem fita, sem sombra ---- */
+  .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px calc(var(--gutter) * -1) 0;}
+  .hero-card{grid-column:1/-1;order:0;border-radius:0;box-shadow:none;transform:none!important;}
+  .hero-card .tape{display:none;}
+  .hero-img-wrap{aspect-ratio:4/3;}
+  .hero-img-wrap img{object-position:center 40%;filter:none;}
+  .hero-visual>.badge-float{position:static;margin:0;animation:none;box-shadow:none;border:1px solid var(--line-soft);border-radius:12px;max-width:none;}
+  .hero-visual>.badge-top{order:1;margin-left:var(--gutter);}
+  .hero-visual>.badge-bottom{order:2;margin-right:var(--gutter);}
+  .hero-visual>.badge-mid{order:3;grid-column:1/-1;margin:0 var(--gutter);}
+  .plan-special p{line-height:1.7;}
+
+  /* ---- Recorte do apresentador: ancorado numa faixa, saindo pela base ---- */
+  .hero-cutout{margin:12px calc(var(--gutter) * -1) 0;background:var(--purple-900);padding:28px 0 0;overflow:hidden;display:flex;justify-content:center;transform:none!important;}
+  .hero-cutout img{width:84%;max-width:360px;height:auto;margin-bottom:-14%;}
+
+  /* ---- Listas planas no lugar de cartões soltos ---- */
+  .values-grid,.method3-grid,.testi-grid,.specialties-grid{gap:0;border-bottom:1px solid var(--line-soft);}
+  .value-card,.method3-card,.testi-card,.specialty-card{
+    background:transparent;box-shadow:none;border-radius:0;border-top:1px solid var(--line-soft);padding:22px 0;
+  }
+  .value-card + .value-card{margin-top:0;}
+  .card-icon{width:auto;height:auto;background:none;border-radius:0;margin-bottom:12px;color:var(--orange-dark);display:block;}
+  .card-icon svg{width:26px;height:26px;}
+  .tenda-card.alt .card-icon{background:none;}
+  .specialty-card strong,.value-card strong,.method3-card strong{margin-top:0;}
+
+  /* cartões que têm ação ou preço continuam como superfície, mais discretos */
+  .tenda-card,.plan-card,.plan-special,.course-card,.mini-item,.link-item,.mini-soon{border-radius:16px;box-shadow:none;}
+  .tenda-card:not(.alt),.plan-card:not(.featured),.plan-special,.course-card,.mini-item,.link-item{border:1px solid var(--line-soft);}
+  .tenda-card:hover,.plan-card:hover,.course-card:hover,.mini-item:hover,.link-item:hover{box-shadow:none;}
+
+  /* ---- Faixa de números: linha com divisórias, sem caixa ---- */
+  .stat-strip{background:transparent;box-shadow:none;border-radius:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);}
+  .stat-strip>div{border-right:1px solid var(--line-soft);border-bottom:0;padding:18px 8px;flex:1 1 0;}
+  .stat-strip>div:last-child{border-right:0;}
+  .stat-strip:has(> div:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;}
+  .stat-strip:has(> div:nth-child(4))>div:nth-child(2n){border-right:0;}
+  .stat-strip:has(> div:nth-child(4))>div:nth-child(-n+2){border-bottom:1px solid var(--line-soft);}
+
+  /* ---- Equipe: linhas com foto pequena, não retratos gigantes ---- */
+  .team-grid{gap:0;margin-bottom:32px;border-bottom:1px solid var(--line-soft);}
+  .team-card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;background:transparent;box-shadow:none;border-radius:0;border-top:1px solid var(--line-soft);padding:20px 0;overflow:visible;}
+  .team-card img{width:96px;height:120px;aspect-ratio:auto;border-radius:12px;object-fit:cover;object-position:center 20%;filter:none;}
+  .team-info{padding:0;}
+  .team-info strong{margin:4px 0;}
+  .team-card-more{align-items:center;}
+  .team-more-badge{aspect-ratio:auto;width:96px;height:120px;border-radius:12px;gap:2px;}
+  .team-more-badge strong{font-size:1.5rem;}
+
+  /* ---- Tenda das especialidades: chips em linha, ícone ao lado ---- */
+  .spec-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .spec-chip{flex-direction:row;align-items:center;gap:10px;padding:12px;box-shadow:none;border:1px solid var(--line-soft);border-radius:12px;font-size:.92rem;}
+  .spec-ico{width:32px;height:32px;border-radius:0;background:none;flex-shrink:0;}
+  .spec-ico svg{width:22px;height:22px;color:var(--orange-dark);}
+  .tent-body{padding:22px 10px 14px;}
+
+  /* Timeline, FAQ e painéis sem sombra pesada */
+  .faq-item,.manifesto,.partner-banner,.nav-chips{box-shadow:none;}
+  .faq-item{border:1px solid var(--line-soft);border-radius:14px;}
+}
+@media(max-width:400px){:root{--gutter:16px;}}
+@media(max-width:340px){.spec-grid{grid-template-columns:1fr;}}
